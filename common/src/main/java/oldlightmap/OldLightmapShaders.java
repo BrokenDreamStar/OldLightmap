@@ -8,7 +8,7 @@ import java.util.Properties;
 /**
  * Loads the lightmap shader variants for the target's explicit UBO family.
  * The active variant is selected at shader-compile time (see ShaderManagerMixin).
- * 26.3 compiles shaders to SPIR-V and therefore needs explicit interface
+ * 26.3+ compiles shaders to SPIR-V and therefore needs explicit interface
  * locations, so it uses its own variant of the same algorithm.
  */
 public final class OldLightmapShaders {

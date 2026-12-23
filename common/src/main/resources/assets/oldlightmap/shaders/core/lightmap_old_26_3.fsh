@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Old Lightmap - restores the 1.21.8 lightmap algorithm on Minecraft 26.3
+// Old Lightmap - restores the 1.21.8 lightmap algorithm on Minecraft 26.3+
 // --------------------------------------------------------------------------
 // The lightmap (16x16 day/night texture) is generated every frame on the GPU
 // by this shader. 1.21.9 rewrote it (saturated max-component notGamma, warm
