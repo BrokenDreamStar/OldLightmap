@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Old Lightmap - restores the 1.21.8 lightmap algorithm on Minecraft 26.3
+// Old Lightmap - restores the 1.21.8 lightmap algorithm on Minecraft 26.3+
 // --------------------------------------------------------------------------
 // Variant: lightmap_old_flash.fsh - 1.21.8 lighting with the 1.21.9/26.1 End
 // flash kept (purple sky light boost in the End, max-component notGamma in

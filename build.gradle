@@ -39,6 +39,14 @@ def versionMatrix = [
 		artifact: "oldlightmap-${mod_version}-26.3.jar",
 		sodiumApi: true,
 		mixins: ['LightmapRenderStateExtractorMixin', 'ShaderManagerMixin']
+	],
+	mc26_4: [
+		minecraft: '26.4.x',
+		loader: '>=0.18.0',
+		shaderUboGroup: '26_3',
+		artifact: "oldlightmap-${mod_version}-26.4.x.jar",
+		sodiumApi: true,
+		mixins: ['LightmapRenderStateExtractorMixin', 'ShaderManagerMixin']
 	]
 ]
 
@@ -60,6 +68,11 @@ tasks.register('verifyVersionMatrix') {
 			def shaderGroup = file("${targetDir}/src/main/resources/assets/oldlightmap/shaders/shader_ubo_group.properties")
 			assert shaderGroup.isFile(): "${projectName}: missing UBO shader group marker"
 			assert shaderGroup.text.trim() == "group=${spec.shaderUboGroup}": "${projectName}: wrong UBO shader group"
+			['lightmap_old', 'lightmap_old_flash'].each { prefix ->
+				def relPath = "assets/oldlightmap/shaders/core/${prefix}_${spec.shaderUboGroup}.fsh"
+				assert file("${targetDir}/src/main/resources/${relPath}").isFile() || file("common/src/main/resources/${relPath}").isFile():
+					"${projectName}: missing shader ${relPath}"
+			}
 			def mixinConfig = parser.parse(file("${targetDir}/src/main/resources/oldlightmap.mixins.json"))
 			assert mixinConfig.client == spec.mixins: "${projectName}: wrong version-specific mixin set"
 			spec.mixins.each { mixinName ->
